@@ -209,3 +209,8 @@ For a real client deployment, integrations, authentication, authorization, secre
 **SSVPrasad** — Full-Stack Developer · AI Integration · Backend · 3D Web
 
 Portfolio: https://ssvprasad144.github.io/3d-motion-portfolio/
+
+### Secure deployment
+Set DJANGO_SECRET_KEY and DATABASE_URL before running migrations. Use DEBUG=True only locally.
+Use same-site frontend and API hosts over HTTPS, and add the exact frontend origin to CORS_ALLOWED_ORIGINS and CSRF_TRUSTED_ORIGINS.
+Public demos are temporary. For management, create a Django superuser, use Staff sign-in and reload the dashboard. Staff share a trusted workspace.

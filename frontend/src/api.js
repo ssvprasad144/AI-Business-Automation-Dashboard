@@ -1,5 +1,19 @@
 const API_BASE=import.meta.env.VITE_API_BASE_URL||"http://127.0.0.1:8000/api";
-async function request(path,options={}){const res=await fetch(API_BASE+path,{headers:{"Content-Type":"application/json",...(options.headers||{})},...options});if(!res.ok)throw new Error(`API request failed: ${res.status}`);return res.json();}
+export const adminURL = new URL("/admin/", new URL(API_BASE, location.href)).href;
+let csrf;
+async function request(path, options={}) {
+  const staff = /^\/(dashboard|workflows|steps|activity|executions)\//.test(path);
+  const headers = {"Content-Type":"application/json", ...options.headers};
+  if (staff && options.method === "POST") {
+    if (!csrf) throw new Error("Staff sign-in required");
+    headers["X-CSRFToken"] = csrf;
+  }
+  const res = await fetch(API_BASE+path, {...options, headers, credentials:staff?"include":"omit", cache:"no-store"});
+  if (!res.ok) throw new Error("API request failed: "+res.status);
+  const data = await res.json();
+  if (path === "/dashboard/") csrf = data.csrf;
+  return data;
+}
 export const getDashboard=()=>request("/dashboard/");
 export const createWorkflow=(payload)=>request("/workflows/",{method:"POST",body:JSON.stringify(payload)});
 export const getWorkflows=()=>request("/workflows/");
