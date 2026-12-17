@@ -1,1 +1,19 @@
-{"name":"ai-business-automation-dashboard","private":true,"version":"1.0.0","type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},"dependencies":{"@vitejs/plugin-react":"latest","vite":"latest","react":"latest","react-dom":"latest","lucide-react":"latest"},"devDependencies":{}}
+{
+  "name": "ai-business-automation-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "vite": "8.4.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "lucide-react": "1.94.0"
+  },
+  "devDependencies": {}
+}
